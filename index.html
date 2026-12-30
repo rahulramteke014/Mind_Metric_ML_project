@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Score Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <span class="brand-icon">🧠</span>
+        <span>Mind<span class="brand-highlight">Metric</span></span>
+    </div>
+    <span class="status"><span class="status-dot"></span> ML Powered</span>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-tag">✦ MACHINE LEARNING PROJECT</div>
+        <h1>Understand Your <span>Mental Wellness</span></h1>
+        <p>
+            Enter your lifestyle, academic and social media details
+            to predict your mental health score using machine learning.
+        </p>
+    </section>
+
+    <form id="predictionForm">
+
+        <section class="form-card">
+            <div class="section-heading">
+                <div class="section-icon purple">👤</div>
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Tell us a little about yourself.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" min="10" max="100"
+                           placeholder="Enter your age" required>
+                </div>
+
+                <div class="field">
+                    <label for="gender">Gender</label>
+                    <select id="gender" required>
+                        <option value="">Select gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="country">Country</label>
+                    <input type="text" id="country"
+                           placeholder="e.g. India" required>
+                </div>
+
+                <div class="field">
+                    <label for="academic_level">Academic Level</label>
+                    <select id="academic_level" required>
+                        <option value="">Select academic level</option>
+                        <option>Undergraduate</option>
+                        <option>Graduate</option>
+                        <option>High School</option>
+                    </select>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="form-card">
+            <div class="section-heading">
+                <div class="section-icon pink">📱</div>
+                <div>
+                    <h2>Social Media Usage</h2>
+                    <p>Understand your digital habits.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="most_used_platform">Most Used Platform</label>
+                    <select id="most_used_platform" required>
+                        <option value="">Select platform</option>
+                        <option>Facebook</option>
+                        <option>LinkedIn</option>
+                        <option>Instagram</option>
+                        <option>Snapchat</option>
+                        <option>Twitter</option>
+                        <option>YouTube</option>
+                        <option>TikTok</option>
+                        <option>LINE</option>
+                        <option>KakaoTalk</option>
+                        <option>VKontakte</option>
+                        <option>WhatsApp</option>
+                        <option>WeChat</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="purpose_of_use">Purpose of Use</label>
+                    <select id="purpose_of_use" required>
+                        <option value="">Select purpose</option>
+                        <option>Networking</option>
+                        <option>Education</option>
+                        <option>Entertainment</option>
+                        <option>News</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="avg_daily_usage_hours">
+                        Average Daily Usage (Hours)
+                    </label>
+                    <input type="number" id="avg_daily_usage_hours"
+                           min="0" max="24" step="0.1"
+                           placeholder="e.g. 4.5" required>
+                </div>
+
+                <div class="field">
+                    <label for="daily_unlocks">Daily Phone Unlocks</label>
+                    <input type="number" id="daily_unlocks"
+                           min="0" step="1"
+                           placeholder="e.g. 50" required>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="form-card">
+            <div class="section-heading">
+                <div class="section-icon blue">🌿</div>
+                <div>
+                    <h2>Lifestyle & Wellness</h2>
+                    <p>Share your daily lifestyle habits.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="study_hours">Study Hours Per Day</label>
+                    <input type="number" id="study_hours"
+                           min="0" max="24" step="0.1"
+                           placeholder="e.g. 5" required>
+                </div>
+
+                <div class="field">
+                    <label for="physical_activity_hours">
+                        Physical Activity (Hours)
+                    </label>
+                    <input type="number" id="physical_activity_hours"
+                           min="0" max="24" step="0.1"
+                           placeholder="e.g. 1" required>
+                </div>
+
+                <div class="field">
+                    <label for="sleep_hours_per_night">
+                        Sleep Per Night (Hours)
+                    </label>
+                    <input type="number" id="sleep_hours_per_night"
+                           min="0" max="24" step="0.1"
+                           placeholder="e.g. 7.5" required>
+                </div>
+
+                <div class="field">
+                    <label for="stress_level">Stress Level</label>
+                    <select id="stress_level" required>
+                        <option value="">Select stress level</option>
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                        <option>Very High</option>
+                    </select>
+                </div>
+
+            </div>
+        </section>
+
+        <div id="errorMessage" class="error-message" hidden></div>
+
+        <button type="submit" id="predictBtn" class="predict-btn">
+            <span>✦</span> Predict Mental Health Score
+        </button>
+
+    </form>
+
+    <section id="resultSection" class="result-card" hidden>
+        <div class="result-icon">✨</div>
+        <p class="result-label">YOUR PREDICTED SCORE</p>
+        <div class="score" id="scoreValue">--</div>
+        <p class="result-description">
+            Prediction generated successfully using your ML model.
+        </p>
+        <button type="button" id="resetBtn" class="reset-btn">
+            ↻ Make Another Prediction
+        </button>
+    </section>
+
+    <footer>
+        <p>
+            This prediction is generated by a machine learning model.
+            It is not a clinical diagnosis or substitute for professional advice.
+        </p>
+        <p>MindMetric · Machine Learning Project</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
