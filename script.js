@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:2200/predict";
+const API_URL = "https://mind-metric-ml-project-2026.onrender.com";
 
 const form = document.getElementById("predictionForm");
 const predictBtn = document.getElementById("predictBtn");
@@ -55,7 +55,7 @@ form.addEventListener("submit", async function (event) {
     try {
 
         // Send data to FastAPI
-        const response = await fetch(API_URL, {
+        const response = await fetch(`${API_URL}/predict`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
